@@ -14,7 +14,7 @@ query = st.text_input("Ask a question about the document:")
 
 if st.button("Submit Query"):
     if uploaded_file is not None and query:
-        with st.spinner("Extracting text and querying Gemini..."):
+        with st.spinner("Analyzing your document with Gemini... this can take up to a minute."):
             try:
                 files = {"file": (uploaded_file.name, uploaded_file.getvalue(), "application/pdf")}
                 data = {"question": query}
@@ -22,7 +22,7 @@ if st.button("Submit Query"):
                 # Safely format URL to hit /query matching app/main.py
                 target_url = f"{API_URL.rstrip('/')}/query"
                 
-                response = requests.post(target_url, files=files, data=data)
+                response = requests.post(target_url, files=files, data=data,timeout = 120)
                 
                 if response.status_code == 200:
                     result = response.json()
