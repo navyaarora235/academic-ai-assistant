@@ -6,7 +6,7 @@ load_dotenv()
 
 app = FastAPI(
     title="Academic AI Assistant API",
-    description="A production-ready RAG backend microservice leveraging Gemini 2.5."
+    description="A document Q&A microservice using FastAPI and Gemini 2.5 Flash."
 )
 
 @app.get("/")
